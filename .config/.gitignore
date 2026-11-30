@@ -29,3 +29,6 @@
 /uv/*
 !/uv/uv.toml
 
+!/gh/
+/gh/*
+!/gh/config.yml
