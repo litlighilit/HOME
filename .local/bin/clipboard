@@ -1,0 +1,30 @@
+#!/bin/sh
+ 
+# modified from https://milianw.de/code-snippets/access-klipper-clipboard-on-cli-under-kde4.html#:~:text=%23%20Access%20your%20KDE%204%20klipper%20on%20the,%3B%20then%20%23%20get%20the%20rest%20of%20stdin
+# modified in:
+#   - support KDE6
+#   - rm bash-only notation
+#
+# Access your KDE 4/6 klipper on the command line
+# usage:
+#  ./clipboard
+#    will output current contents of klipper
+#  echo "foobar" | ./clipboard
+#    will put "foobar" into your clipboard/klipper
+shopt -s expand_aliases
+command -v qdbus >/dev/null || alias qdbus=qdbus6
+ 
+# if stdin is written
+if ! tty -s && stdin=$(</dev/stdin) && [ "$stdin" ]; then
+  # get the rest of stdin
+  stdin=$stdin$'\n'$(cat)
+  # oh, nice - user input! we set that as current
+  # clipboard content
+  qdbus org.kde.klipper /klipper setClipboardContents "$stdin"
+  exit
+fi
+ 
+# if we reach this point no user input was given and we
+# print out the current contents of the clipboard
+qdbus org.kde.klipper /klipper getClipboardContents
+
