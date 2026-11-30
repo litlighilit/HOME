@@ -16,6 +16,9 @@ export code_="/mnt/File/test_code/"
 alias mnim="nim secret --import:macros --hints:off"
 alias ngdb="gdb -iex ~/tools/nim.gdb -iex ~/src/Nim/tools/debug/nim-gdb.py"
 alias ndb="ngdb --args nim_dbg"
+alias scrqq="scrcpy --keyboard=uhid -Sw" # as default keyboard won't take use of ime
+# -S, --turn-screen-off
+# -w, --stay-awake
 
 xha_auto(){
 	nmcli c u OUC-WIFI
