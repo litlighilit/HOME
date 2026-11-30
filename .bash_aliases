@@ -1,3 +1,4 @@
+# Note this will still be sourced even if running not interactively
 
 [ -f ~/.bash_variables ] && . ~/.bash_variables
 

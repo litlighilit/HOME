@@ -2,18 +2,16 @@
 # ~/.bashrc
 #
 
-# If not running interactively, don't do anything
+so_if_e() { [ -f $1 ] && . $1; }
+so_if_e ~/.bash_aliases
+
+# If not running interactively, don't do following
 [[ $- != *i* ]] && return
 
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
 PS1='[\u@\h \W]\$ '
-export HISTCONTROL=ignoredups
-
-so_if_e() {
-	[ -f $1 ] && . $1
-}
-so_if_e ~/.bash_aliases
+export HISTCONTROL=ignoreboth  # ignoredups+ignorespace
 
 so_if_e ~/.bash.tmux-bash-completion
 [ -d ~/src/Nim/ ] && {
