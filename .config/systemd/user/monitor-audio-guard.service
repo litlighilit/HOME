@@ -1,0 +1,13 @@
+[Unit]
+Description=Keep PulseAudio off one specific broken monitor (by EDID hardware ID)
+Wants=pulseaudio.socket
+After=pulseaudio.socket
+
+[Service]
+Type=simple
+ExecStart=%h/.config/pulse/monitor-audio-guard.sh
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

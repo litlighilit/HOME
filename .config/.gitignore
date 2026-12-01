@@ -32,3 +32,7 @@
 !/gh/
 /gh/*
 !/gh/config.yml
+
+!/pulse/
+/pulse/*
+!/pulse/monitor-audio-guard.*
